@@ -5,588 +5,1003 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Underneath | Know what's really in your food</title>
 <meta name="description" content="Scan any barcode and get one honest score, 0 to 100, based on how processed a food really is. Underneath reads the additives behind the label and shows you cleaner swaps. Free to try on iPhone and Android." />
-<meta name="theme-color" content="#CFE6EE" />
+<meta name="theme-color" content="#FFFFFF" />
 <!-- Proves the domain to Meta. Required before iOS event reporting can be
      configured at all, and Meta only ever reads it from the root page. -->
 <meta name="facebook-domain-verification" content="hdkg4uou3c3i9nskg5dea2s5cssdqa" />
-
 <meta property="og:title" content="Underneath | Know what's really in your food" />
 <meta property="og:description" content="Scan any food, see what's really inside, and find cleaner swaps. A processing-first food scanner, out now on iPhone and Android." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://tryunderneath.com/" />
 <meta property="og:image" content="https://tryunderneath.com/icon.png" />
 <meta name="twitter:card" content="summary" />
-
 <link rel="icon" href="icon.png" />
 <link rel="apple-touch-icon" href="icon.png" />
-<link rel="preconnect" href="https://api.fontshare.com" />
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-<!-- The painting is the page. It is asked for before anything else. -->
-<link rel="preload" as="image" href="assets/meadow.webp" fetchpriority="high" />
-<!-- Avantt is a licensed Displaay webfont, see assets/fonts/README.md. If the
-     files are missing these rules resolve to nothing and Switzer holds the
-     line, so the page never ships broken. -->
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Avantt-Medium.woff2" crossorigin />
-<link href="https://api.fontshare.com/v2/css?f%5B%5D=switzer@400,500,600,700&display=swap" rel="stylesheet" />
-
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/shot-bj.webp" fetchpriority="high" />
 <style>
 /* ==================================================================
-   Underneath, one page.
-
-   A watercolour meadow you land in, three things the app does, what
-   people said, and the two buttons. Nothing else, no navigation, no
-   footer columns. Everything on this page is in this file.
+   Underneath, homepage. Cal AI's palette and grammar:
+   a white to ivory to ice blue wash, black ink, white cards with a
+   soft grey halo, one aubergine black band for the reviews.
+   Everything for this page lives in this file.
    ================================================================== */
-
-@font-face {
-  font-family: "Avantt";
-  src: url("assets/fonts/Avantt-Medium.woff2") format("woff2");
-  font-weight: 500; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: "Avantt";
-  src: url("assets/fonts/Avantt-Bold.woff2") format("woff2");
-  font-weight: 700; font-style: normal; font-display: swap;
-}
-
 :root {
-  --ink:      #252427;   /* every word, every button */
-  --ink-soft: #5B5A5E;
-  --page:     #FFFFFF;
-  --panel:    #FAF7F2;   /* warm card, pulled from the paper in the painting */
-  --line:     #E8E2D8;
-  --sky:      #CFE6EE;   /* the painting's sky, used before the image lands */
-
-  --good:    #2F7D55;
-  --caution: #C8901A;
-  --poor:    #BE4238;
-
-  --font: "Avantt", "Switzer", system-ui, -apple-system, sans-serif;
-
-  --t-hero:    clamp(40px, 5.6vw, 76px);
-  --t-section: clamp(32px, 4.4vw, 58px);
-  --t-lead:    clamp(17px, 1.55vw, 21px);
-  --t-body:    16px;
-
-  --pad-x: clamp(20px, 5vw, 72px);
-  --band:  clamp(72px, 9vw, 140px);
-  --wrap:  1240px;
+  --ink: #000000;
+  --ink-2: #262626;
+  --muted: #6B6A73;
+  --line: #E4E5E9;
+  --soft: #F8F8FD;
+  --dark: #1E1A24;
+  --dark-card: #2D2934;
+  --dark-muted: #B7AEC3;
+  --good: #1F7F47;
+  --mid: #B86C00;
+  --poor: #C9342A;
+  --halo: 0 1px 20px 1px rgba(228, 229, 233, .55);
+  --lift: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1200px;
+  --gut: clamp(16px, 4vw, 40px);
 }
-
 * { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
-  background: var(--page);
   color: var(--ink);
   font-family: var(--font);
-  font-weight: 500;
-  font-size: var(--t-body);
+  font-size: 16px;
   line-height: 1.55;
-  letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFF0 30%, #F0F8FF 62%, #FFFFF0 100%);
 }
-
-h1, h2, h3 {
-  margin: 0;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
-}
-
-p { margin: 0; }
-
+h1, h2, h3, p { margin: 0; }
+h1, h2 { letter-spacing: -0.035em; line-height: 1.05; }
+h3 { letter-spacing: -0.02em; line-height: 1.25; }
 img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gut); }
+.center { text-align: center; }
+.h2 { font-size: clamp(34px, 4.6vw, 52px); font-weight: 700; }
+.sub { margin-top: 14px; color: var(--ink-2); font-size: clamp(16px, 1.4vw, 18px); }
 
-a { color: inherit; }
+.stars5 { display: inline-flex; gap: 2px; }
+.stars5 svg { width: 15px; height: 15px; }
+.stars5.lg { gap: 4px; }
+.stars5.lg svg { width: clamp(22px, 2.4vw, 30px); height: clamp(22px, 2.4vw, 30px); }
+::selection { background: #000; color: #fff; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; border-radius: 6px; }
+.reviews :focus-visible { outline-color: #fff; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
-.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad-x); }
-
-/* ---------- The store buttons, the only thing on the page to press ---------- */
-
+/* ---------- Store badges ---------- */
 .stores { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.store-btn {
-  display: inline-flex; align-items: center; gap: 11px;
-  padding: 13px 22px 13px 19px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  text-decoration: none;
-  transition: transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s;
-  box-shadow: 0 6px 20px rgba(37,36,39,.18);
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 18px 0 14px;
+  border-radius: 12px;
+  background: #000; color: #fff;
+  border: 1px solid #000;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.store-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,36,39,.26); }
-.store-btn:active { transform: translateY(0); }
-.store-btn svg { width: 20px; height: 22px; fill: currentColor; flex: none; }
-.store-btn .txt { display: grid; line-height: 1.12; text-align: left; }
-.store-btn small { font-size: 10.5px; opacity: .72; letter-spacing: .02em; }
-.store-btn strong { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.badge:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(0,0,0,.45); }
+.badge svg { width: 26px; height: 26px; flex: none; }
+.badge .t { display: grid; line-height: 1.05; }
+.badge small { font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+.badge strong { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.badge.sm { height: 42px; padding: 0 13px 0 10px; border-radius: 9px; gap: 7px; }
+.badge.sm svg { width: 19px; height: 19px; }
+.badge.sm small { font-size: 11px; line-height: 1; }
+.badge.sm strong { font-size: 14.5px; }
 
-/* ---------- Hero ---------- */
-
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  /* Top aligned, not centred. Centring pushed the whole hero into the lower
-     half of tall viewports and left a dead band under the logo. */
-  justify-content: flex-start;
-  overflow: hidden;
-  padding-block: clamp(40px, 5.5vh, 72px) clamp(44px, 6vh, 84px);
-  background: var(--sky);
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s ease, background .25s ease;
 }
-
-/* The painting. Its own layer so it can be nudged and faded without
-   touching anything that sits on it. */
-.hero::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: url("assets/meadow.webp") center 62% / cover no-repeat;
-  /* A breath of white over the sky so the headline never fights the
-     clouds, and a fade at the foot so the meadow dissolves into the
-     page instead of stopping at a seam. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
-          mask-image: linear-gradient(to bottom, #000 72%, transparent 99%);
-}
-.hero::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(255,255,255,.58) 0%, rgba(255,255,255,.12) 38%, rgba(255,255,255,0) 60%),
-    linear-gradient(to top, #fff 0%, rgba(255,255,255,0) 22%);
-  pointer-events: none;
-}
-
-/* The mark sits in the corner of the painting, its own row above the copy,
-   so it reads as the page's signature rather than the first line of the
-   headline block. */
-.hero-head {
-  position: relative; z-index: 1;
-  width: 100%; max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--pad-x);
-  margin-bottom: clamp(24px, 4vh, 52px);
-}
-
-.hero-inner {
-  position: relative; z-index: 1;
-  width: 100%; max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--pad-x);
-  display: grid;
-  gap: clamp(28px, 4vw, 56px);
-  /* Takes the rest of the hero and centres its rows in it, so pulling the
-     logo out of the copy column does not leave a dead band at the foot. */
-  flex: 1;
-  align-content: center;
+.nav.scrolled { border-bottom-color: rgba(228, 229, 233, .8); background: rgba(255, 255, 255, .78); }
+.nav-in { display: flex; align-items: center; gap: 24px; height: 72px; }
+.nav-logo img { width: 150px; height: auto; }
+.nav-links { display: flex; gap: 30px; margin-left: auto; font-size: 15px; font-weight: 500; }
+.nav-links a { color: var(--ink); opacity: .85; transition: opacity .2s; }
+.nav-links a:hover { opacity: 1; }
+.nav-stores { display: flex; gap: 8px; margin-left: 12px; }
+.nav-cta {
+  display: none; margin-left: auto;
+  height: 40px; padding: 0 18px; border-radius: 999px;
+  background: #000; color: #fff; font-size: 14.5px; font-weight: 600;
   align-items: center;
 }
 
-.hero-mark {
-  width: clamp(132px, 13vw, 176px);
-  height: auto;
+/* ---------- Hero ---------- */
+.hero { padding: clamp(36px, 6vw, 72px) 0 clamp(56px, 7vw, 96px); }
+.hero-grid {
+  display: grid; grid-template-columns: 1.02fr 1fr; align-items: center;
+  gap: clamp(24px, 4vw, 56px);
 }
-
-.rating {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 7px 15px 7px 12px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.72);
-  border: 1px solid rgba(37,36,39,.09);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  font-size: 13.5px;
-  letter-spacing: -0.01em;
-  margin-bottom: 20px;
-}
-.rating .stars { color: var(--caution); letter-spacing: .06em; font-size: 12px; }
-
-.hero h1 { font-size: var(--t-hero); }
-.hero h1 span { display: block; }
-
-.hero-lede {
-  margin-top: clamp(18px, 2.2vw, 26px);
-  max-width: 34ch;
-  font-size: var(--t-lead);
-  line-height: 1.45;
-  /* Darker than the rest of the page's secondary text. This one sits on a
-     painting, not on white, and has to win that fight. */
-  color: #3D3C40;
-}
-
-.hero .stores { margin-top: clamp(26px, 3.2vw, 38px); }
-
-/* The handset stands in the meadow, whole. Nothing crops it. */
-.hero-shot {
-  position: relative;
-  justify-self: center;
-  width: min(228px, 52vw);
-  filter: drop-shadow(0 26px 44px rgba(37,36,39,.22));
-}
-
-@media (min-width: 900px) {
-  .hero-inner { grid-template-columns: 1.1fr .9fr; }
-  .hero-shot { width: min(288px, 26vw); justify-self: end; }
-
-  /* Wide enough that the copy column now lands on the meadow rather than
-     the sky. A wash anchored to the left keeps every word on light paper
-     without flattening the painting on the side the handset stands. */
-  .hero::after {
-    background:
-      linear-gradient(to right, rgba(255,255,255,.8) 0%, rgba(255,255,255,.62) 30%, rgba(255,255,255,0) 60%),
-      linear-gradient(to bottom, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 40%, rgba(255,255,255,0) 62%),
-      linear-gradient(to top, #fff 0%, rgba(255,255,255,0) 22%);
-  }
-}
-
-/* ---------- The three things ---------- */
-
-.steps { padding-block: var(--band); }
-
-/* The measure belongs on the element that carries the big font size. Put a
-   ch width on the wrapper instead and it resolves against 16px body text,
-   which crushes a 58px heading into a column six words tall. */
-.steps-head { margin-bottom: clamp(44px, 5vw, 76px); }
-.steps-head h2 { font-size: var(--t-section); max-width: 15ch; }
-.steps-head p {
-  margin-top: 20px; max-width: 48ch;
-  font-size: var(--t-lead); color: var(--ink-soft); line-height: 1.45;
-}
-
-.step-grid {
-  display: grid;
-  gap: clamp(20px, 2.6vw, 32px);
-  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
-}
-
-.step {
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 14px;
+  border-radius: 999px; background: #fff;
   border: 1px solid var(--line);
-  border-radius: 26px;
-  background: var(--panel);
-  padding: clamp(26px, 2.6vw, 34px) clamp(24px, 2.4vw, 32px) clamp(30px, 3vw, 40px);
-  display: flex; flex-direction: column;
+  box-shadow: var(--halo);
+  font-size: 14px; font-weight: 500; color: var(--ink-2);
 }
-
-.step-n {
-  font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-soft);
+.pill b { font-weight: 700; color: var(--ink); }
+.pill .sep { width: 1px; height: 14px; background: var(--line); }
+.hero h1 {
+  margin-top: 26px;
+  font-size: clamp(40px, 4.7vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
 }
-.step h3 { font-size: clamp(24px, 2.1vw, 30px); margin-top: 10px; }
-.step p {
-  margin-top: 12px; color: var(--ink-soft); line-height: 1.5;
-  /* Holds the minimum air above the screenshot while margin-top:auto on the
-     image pushes all three screenshots onto the same baseline, whatever the
-     copy above them does. */
-  margin-bottom: clamp(26px, 2.6vw, 36px);
+.hero h1 .soft { display: block; font-weight: 700; }
+.hero-lede { margin-top: 22px; max-width: 30em; font-size: clamp(16px, 1.35vw, 18px); color: var(--ink-2); }
+.hero .stores { margin-top: 30px; }
+.hero-note { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+
+.hero-art { position: relative; height: clamp(460px, 48vw, 640px); }
+.phone {
+  position: absolute;
+  width: clamp(200px, 20vw, 282px);
+  filter: drop-shadow(0 30px 40px rgba(20, 20, 40, .22));
 }
-
-/* The handset stands in the card, whole. Nothing crops it. */
-.step img {
-  width: min(232px, 74%);
-  margin: auto auto 0;
+.phone img { width: 100%; height: auto; }
+.phone.a { left: 2%; top: 9%; transform: rotate(-7deg); }
+.phone.b { right: 1%; top: 0; transform: rotate(6deg); }
+.squiggle { position: absolute; left: 39%; top: 41%; width: 92px; color: #111; z-index: 2; }
+.chip {
+  position: absolute; z-index: 3;
+  padding: 9px 13px; border-radius: 14px; background: #fff;
+  box-shadow: 0 10px 30px -8px rgba(30, 26, 36, .25);
+  border: 1px solid rgba(228,229,233,.9);
+  font-size: 12.5px; line-height: 1.2; font-weight: 600;
+  animation: bob 6s ease-in-out infinite;
 }
+.chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.chip.c2 { right: 24%; top: 60%; animation-delay: -2s; }
+.chip.c3 { left: -3%; top: 58%; animation-delay: -4s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-/* ---------- What people said ---------- */
-
-.voices { padding-block: 0 var(--band); }
-
-.voices-head { margin-bottom: clamp(36px, 4vw, 56px); }
-.voices-head h2 { font-size: var(--t-section); max-width: 14ch; }
-.voices-head p { margin-top: 18px; max-width: 44ch; color: var(--ink-soft); font-size: var(--t-lead); }
-
-/* The reviews drift to the right, off one edge and back on from the other.
-   Full bleed, because a moving row that stops at a container margin looks
-   like a bug rather than a decision. */
-.voice-row {
-  --voice-gap: clamp(16px, 1.8vw, 22px);
-  position: relative;
-  overflow: hidden;
-  /* Softens both ends so cards fade out rather than being guillotined by
-     the viewport edge. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-}
-
+/* ---------- Ticker ---------- */
+.ticker { padding: 8px 0 clamp(56px, 7vw, 96px); }
+.ticker p { text-align: center; font-size: 14px; color: var(--muted); font-weight: 500; margin-bottom: 18px; }
 .marquee {
-  display: flex;
-  width: max-content;
-  animation: drift 52s linear infinite;
+  overflow: hidden; padding-block: 18px 30px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
-.marquee-group { display: flex; }
-
-/* The gap lives on the card, not on the flex container. With no gap between
-   the two groups the track is exactly twice one group wide, so -50% lands
-   the copy precisely where the original started and the loop has no seam. */
-.voice { margin-right: var(--voice-gap); }
-
-@keyframes drift {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
+.track { display: flex; align-items: stretch; gap: 18px; width: max-content; animation: slide 80s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(calc(-50% - 9px)); } }
+/* The app's own scan result, drawn from ScanResultScreen.tsx: cream paper,
+   a wash of the verdict colour, the solid score card, the ingredient pills
+   and the three bars, in DM Sans like the app. */
+.acard {
+  --navy: #1A2238;
+  position: relative; flex: none; width: 318px; overflow: hidden; display: flex; flex-direction: column;
+  padding: 18px 16px 16px; border-radius: 30px;
+  background: #FAF5EC; border: 1px solid #ECE6DA;
+  font-family: "DM Sans", var(--font); color: var(--navy); letter-spacing: 0;
+  box-shadow: 0 1px 2px rgba(26, 34, 56, .05), 0 18px 36px -18px rgba(26, 34, 56, .28);
 }
-
-.voice-row:hover .marquee { animation-play-state: paused; }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; transform: none; }
-  .voice-row { overflow-x: auto; scrollbar-width: none; }
-  .voice-row::-webkit-scrollbar { display: none; }
+.acard::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 300px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--deep) 13%, transparent), color-mix(in srgb, var(--deep) 5%, transparent) 55%, transparent);
 }
+.acard > * { position: relative; }
+.ac-head { display: flex; align-items: center; gap: 12px; }
+.ac-img { width: 84px; height: 96px; flex: none; display: grid; place-items: center; }
+.ac-img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(26, 34, 56, .12)); }
+.ac-title b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 17.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; }
+.ac-title small { display: block; margin-top: 4px; font-size: 12px; color: #6B7280; }
+.ac-score {
+  margin-top: 14px; padding: 12px 16px 15px; border-radius: 20px; background: var(--deep); color: #fff;
+  box-shadow: 0 8px 16px -4px color-mix(in srgb, var(--deep) 45%, transparent);
+}
+.ac-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ac-num { font-size: 46px; font-weight: 700; line-height: 1.05; letter-spacing: -1.6px; }
+.ac-num small { font-size: 12.5px; font-weight: 600; letter-spacing: 0; margin-left: 3px; color: rgba(255,255,255,.72); }
+.ac-verdict { text-align: right; font-size: 20px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.15; }
+.ac-verdict small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.88); }
+.ac-fill { display: block; margin-top: 11px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.28); overflow: hidden; }
+.ac-fill i { display: block; height: 100%; border-radius: 3px; background: #fff; }
+.ac-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 12px 0 12px; }
+.ac-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; background: #fff; border: 1px solid #ECE6DA; font-size: 11px; font-weight: 600; }
+.ac-pill i { width: 7px; height: 7px; border-radius: 50%; }
+.ac-total { font-size: 11px; font-weight: 500; color: #9AA0AB; margin-left: 2px; }
+.ac-bars {
+  margin-top: auto; padding: 13px 14px 12px; border-radius: 16px; background: #fff; border: 1px solid #ECE6DA;
+  box-shadow: 0 4px 16px rgba(26, 34, 56, .05); display: grid; gap: 11px;
+}
+.ac-row { display: grid; grid-template-columns: 72px 1fr 28px; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 500; color: #6B7280; }
+.ac-track { height: 7px; border-radius: 4px; background: #E7DFCF; overflow: hidden; }
+.ac-track i { display: block; height: 100%; border-radius: 4px; }
+.ac-row b { text-align: right; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ac-calc { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid #ECE6DA; font-size: 12px; font-weight: 600; color: #6B7280; }
+.ac-calc svg { width: 7px; height: 12px; }
+.score {
+  display: inline-grid; place-items: center;
+  min-width: 40px; height: 32px; padding: 0 9px; border-radius: 10px;
+  color: #fff; font-weight: 700; font-size: 15px;
+}
+.g { background: var(--good); } .m { background: var(--mid); } .p { background: var(--poor); }
 
-.voice {
-  flex: none;
-  width: clamp(268px, 25vw, 340px);
+/* ---------- Mission (words light up as you scroll) ---------- */
+.mission { padding: clamp(72px, 9vw, 132px) 0 clamp(80px, 10vw, 150px); }
+.mission p {
+  max-width: 940px; margin-inline: auto; text-align: center;
+  font-size: clamp(28px, 3.7vw, 46px); font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1.18;
+}
+.js .mission .w { color: #CFCFD6; transition: color .35s ease; }
+.js .mission .w.on { color: var(--ink); }
+
+/* ---------- Features, sticky phone ---------- */
+.features { padding-bottom: clamp(80px, 10vw, 150px); }
+.features-head { max-width: 780px; margin: 0 auto clamp(40px, 5vw, 72px); }
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.feat-phone { position: sticky; top: 104px; display: grid; justify-items: center; }
+.feat-stack { position: relative; width: min(320px, 80%); aspect-ratio: 586 / 1240; max-height: calc(100vh - 190px); }
+.feat-stack img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  opacity: 0; transform: translateY(14px); transition: opacity .28s ease, transform .4s cubic-bezier(.2,.7,.3,1);
+  filter: drop-shadow(0 30px 40px rgba(20, 20, 40, .2));
+}
+.feat-stack img.on { opacity: 1; transform: none; }
+.dots { display: flex; gap: 8px; margin-top: 24px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: #D5D5DC; transition: background .3s, width .3s; }
+.dots i.on { background: #000; width: 22px; border-radius: 99px; }
+.feat-list { display: grid; gap: 18px; padding-block: 4vh 8vh; }
+.feat {
+  padding: 28px 28px 30px; border-radius: 24px;
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--halo);
+  opacity: .5; transition: opacity .35s ease, border-color .35s ease;
+}
+.feat.on { opacity: 1; border-color: #CFCFD6; }
+.feat .ic {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: clamp(22px, 2.2vw, 28px);
-  background: #fff;
-  display: flex; flex-direction: column; gap: 14px;
+  display: grid; place-items: center; margin-bottom: 18px;
 }
-.voice .stars { color: var(--caution); font-size: 13px; letter-spacing: .1em; }
-.voice p { line-height: 1.5; }
-.voice .who { margin-top: auto; font-size: 13.5px; color: var(--ink-soft); }
+.feat .ic svg { width: 22px; height: 22px; }
+.feat-h { display: flex; align-items: center; gap: 14px; }
+.feat-h .ic { margin-bottom: 0; flex: none; }
+.feat h3 { font-size: 20px; font-weight: 600; }
+.feat p { margin-top: 8px; color: var(--ink-2); font-size: 15.5px; }
+.feat .mob { display: none; }
 
-/* ---------- The close ---------- */
+/* ---------- Verdicts ---------- */
+.verdicts { padding-bottom: clamp(80px, 10vw, 150px); }
+.v-grid { margin-top: clamp(36px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.v {
+  border-radius: 28px; background: #fff; border: 1px solid var(--line); box-shadow: var(--halo);
+  padding: 22px; display: flex; flex-direction: column; gap: 18px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.v:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -18px rgba(30,26,36,.25); }
+.v-band { border-radius: 18px; padding: 18px 20px 16px; color: #fff; }
+.v-band .top { display: flex; align-items: baseline; justify-content: space-between; }
+.v-band b { font-size: 54px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.v-band b small { font-size: 14px; font-weight: 600; letter-spacing: 0; margin-left: 2px; }
+.v-band .lab { text-align: right; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; line-height: 1.1; }
+.v-band .lab small { display: block; font-size: 12.5px; font-weight: 500; }
+.v-band .bar { margin-top: 14px; height: 6px; border-radius: 9px; background: rgba(255,255,255,.35); overflow: hidden; }
+.v-band .bar i { display: block; height: 100%; background: #fff; border-radius: 9px; }
+.v-name { font-weight: 600; font-size: 17px; letter-spacing: -0.015em; padding-inline: 4px; }
+.v-name small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.axes { display: grid; gap: 10px; padding: 0 4px 4px; }
+.axis { display: grid; grid-template-columns: 82px 1fr 30px; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 500; }
+.axis .rail { height: 6px; border-radius: 9px; background: #EEEEF2; overflow: hidden; }
+.axis .rail i { display: block; height: 100%; border-radius: 9px; }
+.axis b { text-align: right; color: var(--ink); font-weight: 600; }
+.v-foot { margin-top: 28px; text-align: center; font-size: 15px; color: var(--muted); }
+.v-foot a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid currentColor; }
 
-.close {
-  position: relative;
-  padding-block: clamp(110px, 14vw, 190px) clamp(40px, 5vw, 64px);
+/* ---------- Why ---------- */
+.why { padding-bottom: clamp(80px, 10vw, 150px); }
+.why-grid { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid #D9DAE0; }
+.why-card { padding: 30px clamp(20px, 2.6vw, 36px) 8px; }
+.why-card + .why-card { border-left: 1px solid #D9DAE0; }
+.why-card:first-child { padding-left: 0; }
+.why-card:last-child { padding-right: 0; }
+.why-card .ic { width: 40px; height: 40px; border-radius: 50%; background: #000; display: grid; place-items: center; flex: none; }
+.why-card .feat-h { gap: 12px; }
+.why-card .ic svg { width: 20px; height: 20px; }
+.why-card .ic svg * { stroke: #fff; }
+.why-card h3 { font-size: 21px; font-weight: 700; }
+.why-card p { margin-top: 10px; color: var(--ink-2); font-size: 15.5px; max-width: 34ch; }
+
+/* ---------- Swap spotlight ---------- */
+.swap { padding: clamp(40px, 6vw, 80px) 0 clamp(90px, 12vw, 170px); overflow: hidden; }
+.swap-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.swap h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 800; letter-spacing: -0.045em; }
+.swap .sub { max-width: 30em; }
+.swap-card {
+  position: relative; border-radius: 32px; background: #fff; border: 1px solid var(--line);
+  box-shadow: var(--lift); padding: clamp(22px, 3vw, 34px);
+}
+.swap-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(12px, 2vw, 24px); }
+.prod { position: relative; text-align: center; display: grid; justify-items: center; }
+.dial { position: relative; width: min(150px, 100%); aspect-ratio: 1; }
+.ring { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .trk { stroke: #EEEEF2; }
+.ring .arc { stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset 1.4s cubic-bezier(.2,.7,.3,1) .2s; }
+.in .ring .arc { stroke-dashoffset: calc(326.7 * (1 - var(--v) / 100)); }
+.prod .num { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(34px, 4vw, 46px); font-weight: 800; letter-spacing: -0.05em; }
+.prod .nm { margin-top: 16px; font-weight: 600; font-size: 16px; letter-spacing: -0.015em; }
+.prod .nm small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.tag { margin-top: 10px; padding: 5px 12px; border-radius: 99px; color: #fff; font-size: 13px; font-weight: 600; }
+.arrow { width: 46px; height: 46px; border-radius: 50%; background: #000; display: grid; place-items: center; }
+.arrow svg { width: 20px; height: 20px; }
+.swap-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); font-weight: 500; }
+.swap-note b { color: var(--good); font-weight: 700; }
+
+/* ---------- Reviews, the one dark band ---------- */
+.reviews { background: var(--dark); color: #fff; padding: clamp(80px, 10vw, 150px) 0; }
+.reviews .h2 { color: #fff; }
+.reviews .sub { color: var(--dark-muted); }
+.r-grid { margin: clamp(40px, 5vw, 64px) auto 0; max-width: 1000px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.r {
+  border-radius: 22px; background: var(--dark-card); border: 1px solid rgba(255,255,255,.06);
+  padding: 24px 24px 26px;
+}
+.r-head { display: flex; align-items: center; gap: 12px; }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #1E1A24; flex: none; }
+.r-head b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.r-head small { display: block; font-size: 12.5px; color: var(--dark-muted); font-weight: 500; }
+.r .stars5 { margin-top: 16px; }
+.r p { margin-top: 8px; color: #ECE9F1; font-size: 15.5px; line-height: 1.6; }
+
+/* ---------- FAQ ---------- */
+.faq { padding: clamp(90px, 11vw, 160px) 0 clamp(60px, 7vw, 100px); }
+.faq-list { max-width: 820px; margin: clamp(36px, 4vw, 56px) auto 0; display: grid; gap: 12px; }
+.faq details {
+  border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--halo);
   overflow: hidden;
-  text-align: center;
-  background: var(--sky);
 }
-/* The same painting, flipped, so the page ends where it began. */
-.close::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: url("assets/meadow.webp") center 46% / cover no-repeat;
-  transform: scaleX(-1);
+.faq summary {
+  list-style: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 22px; font-size: 17px; font-weight: 500; letter-spacing: -0.015em; color: var(--dark);
 }
-.close::after {
-  content: "";
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.2) 26%, rgba(255,255,255,.34) 62%, rgba(255,255,255,.86) 100%);
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .pm { width: 22px; height: 22px; flex: none; transition: transform .3s ease; }
+.faq details[open] summary .pm { transform: rotate(45deg); }
+.faq .ans { padding: 0 22px 22px; color: var(--ink-2); font-size: 15.5px; max-width: 64ch; }
+.faq .ans a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid currentColor; }
+
+/* ---------- Rating band: the gold award ---------- */
+.rate { position: relative; padding: clamp(90px, 11vw, 170px) 0 clamp(80px, 10vw, 150px); text-align: center; overflow: hidden; }
+.rate::before {
+  content: ""; position: absolute; left: 50%; top: 18%; width: min(900px, 120vw); aspect-ratio: 1.6;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(240, 196, 92, .28), rgba(240, 196, 92, .08) 55%, transparent);
   pointer-events: none;
 }
-.close .wrap { position: relative; z-index: 1; }
-
-.close h2 { font-size: var(--t-section); }
-.close h2 span { display: block; }
-.close .stores { justify-content: center; margin-top: clamp(28px, 3vw, 40px); }
-
-.legal {
-  margin-top: clamp(64px, 8vw, 104px);
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--ink-soft);
+.award { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: clamp(4px, 1.6vw, 18px); }
+.laurel {
+  width: clamp(84px, 10vw, 138px); aspect-ratio: 320 / 613; flex: none;
+  background: linear-gradient(115deg, #B9811F 0%, #E8B64A 30%, #FBE7A6 46%, #E0A93A 58%, #A8741A 100%);
+  background-size: 260% 100%; background-position: 100% 0;
+  -webkit-mask: url("assets/laurel.webp") center / contain no-repeat;
+  mask: url("assets/laurel.webp") center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(168, 116, 26, .25));
 }
-.legal a { text-decoration: none; border-bottom: 1px solid rgba(37,36,39,.22); }
-.legal a:hover { border-bottom-color: var(--ink); }
-.legal .sep { opacity: .4; padding-inline: 7px; }
+.laurel.flip { transform: scaleX(-1); }
+.award.in .laurel { animation: sheen 2.4s cubic-bezier(.16, 1, .3, 1) .3s both; }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.award-core { display: grid; justify-items: center; padding-inline: clamp(4px, 1vw, 12px); }
+.award-num {
+  margin-top: 6px; font-size: clamp(76px, 9vw, 120px); font-weight: 800; line-height: .9;
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+}
+.award-cap { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--ink-2); line-height: 1.35; }
+.rate-h { margin: clamp(40px, 5vw, 60px) auto 0; max-width: 16em; font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.035em; }
+.rate .stores { justify-content: center; margin-top: 28px; }
 
-/* ---------- Arrival ---------- */
+/* ---------- Footer ---------- */
+.foot { border-top: 1px solid var(--line); padding: 48px 0 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.foot-brand img { width: 150px; }
+.foot-brand p { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 32ch; }
+.foot-brand .stores { margin-top: 18px; }
+.foot h4 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14.5px; color: var(--ink-2); }
+.foot ul a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.legal a { text-decoration: underline; text-underline-offset: 2px; }
+.legal { line-height: 1.7; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 
-.rise { opacity: 0; transform: translateY(20px); }
-.js .rise { transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
-.rise.in { opacity: 1; transform: none; }
-html:not(.js) .rise { opacity: 1; transform: none; }
+/* ---------- Arrive on scroll ---------- */
+.js .rise { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+.js .rise.in { opacity: 1; transform: none; }
 
+/* ---------- Tablet ---------- */
+@media (max-width: 1020px) {
+  .nav-links { display: none; }
+  .nav-stores { margin-left: auto; }
+  .v-grid { grid-template-columns: 1fr 1fr; }
+  .v-grid .v:last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  .nav-in { height: 62px; }
+  .nav-logo img { width: 128px; }
+  .nav-stores { display: none; }
+  .nav-cta { display: inline-flex; }
+
+  .hero { padding-top: 28px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-copy { text-align: center; }
+  .hero-lede { margin-inline: auto; }
+  .hero .stores { justify-content: center; }
+  .hero-art { height: 440px; max-width: 400px; width: 100%; margin: 6px auto 0; }
+  .phone { width: 188px; }
+  .phone.a { left: 0; top: 8%; }
+  .phone.b { right: 0; top: 0; }
+  .squiggle { display: none; }
+  .chip.c2 { right: 30%; top: 72%; }
+  .chip.c3 { left: -1%; top: 60%; }
+
+
+  .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .acard { width: 296px; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat-phone { display: none; }
+  .feat-list { padding: 0; gap: 16px; }
+  .feat { opacity: 1; padding: 24px 22px 0; overflow: hidden; }
+  .feat .mob { display: block; width: 72%; margin: 22px auto 0; aspect-ratio: 586 / 540; object-fit: cover; object-position: top; }
+
+  .v-grid, .why-grid { grid-template-columns: 1fr; }
+  .why-card, .why-card:first-child, .why-card:last-child { padding: 26px 0 26px; }
+  .why-card + .why-card { border-left: 0; border-top: 1px solid #D9DAE0; }
+  .swap-grid { grid-template-columns: 1fr; }
+  .swap-copy { text-align: center; }
+  .swap .sub { margin-inline: auto; }
+  .r-grid { grid-template-columns: 1fr; }
+  .faq summary { padding: 18px; font-size: 16px; }
+  .faq .ans { padding: 0 18px 18px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .badge { height: 48px; padding: 0 14px 0 12px; }
+  .badge strong { font-size: 17px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .rise, .rise.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .chip, .track { animation: none; }
+  .js .rise { opacity: 1; transform: none; transition: none; }
+  .js .mission .w { color: var(--ink); }
+  .ring .arc { transition: none; }
+  .award.in .laurel { animation: none; background-position: 40% 0; }
 }
 </style>
 </head>
 <body>
 <script>document.documentElement.className += " js";</script>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6D77B"/><stop offset=".55" stop-color="#E0A93A"/><stop offset="1" stop-color="#B9811F"/>
+    </linearGradient>
+  </defs>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="url(#gold)" d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5-4.8-4.5 6.5-.8z"/></symbol>
+  <symbol id="apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></symbol>
+  <symbol id="play" viewBox="0 0 512 512">
+    <path fill="#00D7FE" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256z"/>
+    <path fill="#FFCE00" d="M472.2 225.6l-58.9-34.1-65.7 65.5 65.7 65.5 60.1-34.1c18-14.3 18-46.5-1.2-62.8z"/>
+    <path fill="#00F076" d="M325.3 234.3L104.6 13l280.8 161.2z"/>
+    <path fill="#F83B4C" d="M104.6 499l280.8-161.2-60.1-60.1z"/>
+  </symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="/" aria-label="Underneath home"><img src="assets/logo.png" width="2310" height="276" alt="Underneath" /></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#scores">Scores</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="methodology.html">Methodology</a>
+    </div>
+    <div class="nav-stores">
+      <a class="badge sm" href="https://apps.apple.com/app/id6785015345" aria-label="Download on the App Store">
+        <svg><use href="#apple"/></svg><span class="t"><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+      <a class="badge sm" href="https://play.google.com/store/apps/details?id=com.underneath.v2" aria-label="Get it on Google Play">
+        <svg><use href="#play"/></svg><span class="t"><small>GET IT ON</small><strong>Google Play</strong></span>
+      </a>
+    </div>
+    <a class="nav-cta" id="navCta" href="#download">Get the app</a>
+  </div>
+</nav>
+
 <!-- ================= HERO ================= -->
 <header class="hero">
-  <div class="hero-head">
-    <img class="hero-mark" src="assets/logo.png" width="1063" height="160" alt="Underneath" fetchpriority="high" />
-  </div>
-
-  <div class="hero-inner">
-    <div>
-      <p class="rating">
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        4.9 from 50,000+ people
-      </p>
-
-      <h1>
-        <span>Know what is</span>
-        <span>really in your food</span>
-      </h1>
-
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">
+        <span class="stars5" role="img" aria-label="Rated 4.9 out of 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+        <b>4.9</b><span class="sep" aria-hidden="true"></span><span>100k+ downloads</span>
+      </span>
+      <h1>Know what's really in your food<span class="soft">with one scan.</span></h1>
       <p class="hero-lede">Scan any barcode and get one honest number out of 100, weighted by how processed a food really is. Not by the claims on the front of the pack.</p>
-
-      <div class="stores">
-        <a class="store-btn" href="https://apps.apple.com/app/id6785015345">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          <span class="txt"><small>Download on the</small><strong>App Store</strong></span>
+      <div class="stores" id="download">
+        <a class="badge" href="https://apps.apple.com/app/id6785015345" aria-label="Download on the App Store">
+          <svg><use href="#apple"/></svg><span class="t"><small>Download on the</small><strong>App Store</strong></span>
         </a>
-        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.underneath.v2">
-          <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 65.5 65.7 65.5 60.1-34.1c18-14.3 18-46.5-1.2-62.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
-          <span class="txt"><small>Get it on</small><strong>Google Play</strong></span>
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.underneath.v2" aria-label="Get it on Google Play">
+          <svg><use href="#play"/></svg><span class="t"><small>GET IT ON</small><strong>Google Play</strong></span>
         </a>
       </div>
+      <p class="hero-note">Free to try on iPhone and Android.</p>
     </div>
 
-    <img class="hero-shot" src="assets/shot-bj.webp" width="586" height="1240" fetchpriority="high"
-         alt="The Underneath app held up in a supermarket freezer aisle, a tub of Ben and Jerry's Cookie Dough ice cream framed in the scanner" />
+    <div class="hero-art" aria-hidden="true">
+      <div class="phone a"><img src="assets/shot-bj.webp" width="586" height="1240" alt="" fetchpriority="high" /></div>
+      <svg class="squiggle" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 36c10-2 20-4 28-12 6-6 3-15-4-13-8 2-6 17 4 21 12 5 26-4 34-12 4-4 10-7 18-7"/>
+        <path d="M76 7l9 6-9 6"/>
+      </svg>
+      <div class="phone b"><img src="assets/shot-fage.webp" width="586" height="1240" alt="" /></div>
+      <div class="chip c2"><span class="dot" style="background:var(--good)"></span>Processing 100</div>
+      <div class="chip c3"><span class="dot" style="background:var(--good)"></span>Additives 100</div>
+    </div>
   </div>
 </header>
 
-<!-- ================= THE THREE THINGS ================= -->
-<section class="steps">
-  <div class="wrap">
-    <div class="steps-head rise">
-      <h2>Everything the front of the pack leaves out.</h2>
-      <p>Nobody reads an ingredients list in an aisle. The claims live on the front, the truth lives on the back in six point type. Underneath reads the back for you.</p>
-    </div>
-
-    <div class="step-grid">
-      <article class="step rise">
-        <span class="step-n">01</span>
-        <h3>Scan it</h3>
-        <p>Point the camera at a barcode. The number comes back before the thing is in your trolley. No barcode match? Photograph the panel and it gets read, translated and scored anyway.</p>
-        <img src="assets/shot-bj.webp" width="586" height="1240" loading="lazy" decoding="async"
-             alt="A tub of Ben and Jerry's Cookie Dough ice cream held in the scanner viewfinder, mid scan" />
+<!-- ================= TICKER ================= -->
+<section class="ticker" aria-label="Real scores from the app">
+  <p>Real scores from the app</p>
+  <div class="marquee">
+    <div class="track" id="track">
+      <article class="acard" style="--deep:#2F7D55">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/5201054016275.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Fage total 2% fat</b><small>Fage</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">94<small>/100</small></span><span class="ac-verdict">Good<small>80 and above</small></span></div><span class="ac-fill"><i style="width:94%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#C98A1B"></i>7 caution</span><span class="ac-total">7 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:85%;background:#2F7D55"></i></span><b style="color:#2E7D52">85</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
       </article>
-
-      <article class="step rise">
-        <span class="step-n">02</span>
-        <h3>Read the number</h3>
-        <p>Processing, macros and additives, each scored on its own line, and every flagged ingredient named. The same maths for every product, with nothing a brand can pay to move.</p>
-        <img src="assets/shot-rx.webp" width="586" height="1240" loading="lazy" decoding="async"
-             alt="An RX Bar Chocolate Sea Salt scored 76 out of 100 and marked Moderate, with processing 55, macros 76 and additives 97 broken out, and natural flavors flagged" />
+      <article class="acard" style="--deep:#BE4238">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/5000112652871.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Coke Zero</b><small>Coca Cola</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">12<small>/100</small></span><span class="ac-verdict">Poor<small>Below 50</small></span></div><span class="ac-fill"><i style="width:12%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>4 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>7 caution</span><span class="ac-pill"><i style="background:#BE4238"></i>1 flagged</span><span class="ac-total">12 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:20%;background:#BE4238"></i></span><b style="color:#C0392F">20</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:40%;background:#BE4238"></i></span><b style="color:#C0392F">40</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
       </article>
-
-      <article class="step rise">
-        <span class="step-n">03</span>
-        <h3>Find better</h3>
-        <p>A cleaner product from the same shelf, with its own score beside it, so the swap is a decision you can make standing there.</p>
-        <img src="assets/shot-fage.webp" width="586" height="1240" loading="lazy" decoding="async"
-             alt="FAGE Total 2% yogurt scored 90 out of 100 and marked Good, with processing 100, macros 75 and additives 100" />
+      <article class="acard" style="--deep:#2F7D55">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/5010029000061.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Weetabix Original</b><small>Weetabix</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">91<small>/100</small></span><span class="ac-verdict">Good<small>80 and above</small></span></div><span class="ac-fill"><i style="width:91%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>10 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>1 caution</span><span class="ac-total">11 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:70%;background:#C98A1B"></i></span><b style="color:#A86A14">70</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#BE4238">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/8721274813562.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Magnum Crackables Classic 293 g</b><small>Magnum</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">11<small>/100</small></span><span class="ac-verdict">Poor<small>Below 50</small></span></div><span class="ac-fill"><i style="width:11%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>9 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>10 caution</span><span class="ac-pill"><i style="background:#BE4238"></i>3 flagged</span><span class="ac-total">22 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:30%;background:#BE4238"></i></span><b style="color:#C0392F">30</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:41%;background:#BE4238"></i></span><b style="color:#C0392F">41</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:40%;background:#BE4238"></i></span><b style="color:#C0392F">40</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#2F7D55">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/4009700069016.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Danone ACTIVIA® Natur 3,5%</b><small>Activia, Danone</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">89<small>/100</small></span><span class="ac-verdict">Good<small>80 and above</small></span></div><span class="ac-fill"><i style="width:89%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>4 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>3 caution</span><span class="ac-total">7 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:75%;background:#C98A1B"></i></span><b style="color:#A86A14">75</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:95%;background:#2F7D55"></i></span><b style="color:#2E7D52">95</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#BE4238">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/0038000317101.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Frosted strawberry toaster pastries, strawberry</b><small>Kellogg's</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">8<small>/100</small></span><span class="ac-verdict">Poor<small>Below 50</small></span></div><span class="ac-fill"><i style="width:8%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>18 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>20 caution</span><span class="ac-pill"><i style="background:#BE4238"></i>5 flagged</span><span class="ac-total">43 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:20%;background:#BE4238"></i></span><b style="color:#C0392F">20</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:49%;background:#BE4238"></i></span><b style="color:#C0392F">49</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:40%;background:#BE4238"></i></span><b style="color:#C0392F">40</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#C98A1B">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/0013000007993.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Tomato Ketchup NO SUGAR ADDED</b><small>Heinz</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">76<small>/100</small></span><span class="ac-verdict">Moderate<small>50 to 79</small></span></div><span class="ac-fill"><i style="width:76%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>6 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>1 caution</span><span class="ac-total">7 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:55%;background:#C98A1B"></i></span><b style="color:#A86A14">55</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:77%;background:#C98A1B"></i></span><b style="color:#A86A14">77</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:95%;background:#2F7D55"></i></span><b style="color:#2E7D52">95</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#BE4238">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/0028400003575.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Doritos Spicy Nacho Tortilla Chips</b><small>Doritos</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">9<small>/100</small></span><span class="ac-verdict">Poor<small>Below 50</small></span></div><span class="ac-fill"><i style="width:9%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>14 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>22 caution</span><span class="ac-pill"><i style="background:#BE4238"></i>2 flagged</span><span class="ac-total">38 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:20%;background:#BE4238"></i></span><b style="color:#C0392F">20</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:64%;background:#C98A1B"></i></span><b style="color:#A86A14">64</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:40%;background:#BE4238"></i></span><b style="color:#C0392F">40</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#C98A1B">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/3608580086369.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Bonne Maman Strawberry Preserve</b><small>Bonne Maman</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">60<small>/100</small></span><span class="ac-verdict">Moderate<small>50 to 79</small></span></div><span class="ac-fill"><i style="width:60%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>3 clean</span><span class="ac-pill"><i style="background:#BE4238"></i>2 flagged</span><span class="ac-total">5 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:55%;background:#C98A1B"></i></span><b style="color:#A86A14">55</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:33%;background:#BE4238"></i></span><b style="color:#C0392F">33</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:100%;background:#2F7D55"></i></span><b style="color:#2E7D52">100</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </article>
+      <article class="acard" style="--deep:#BE4238">
+        <div class="ac-head"><span class="ac-img"><img src="assets/products/5000396037548.webp" width="600" height="600" alt="" loading="lazy" decoding="async" /></span><span class="ac-title"><b>Digestive - Dark Chocolate</b><small>McVitie's</small></span></div>
+        <div class="ac-score"><div class="ac-top"><span class="ac-num">10<small>/100</small></span><span class="ac-verdict">Poor<small>Below 50</small></span></div><span class="ac-fill"><i style="width:10%"></i></span></div>
+        <div class="ac-stats"><span class="ac-pill"><i style="background:#2F7D55"></i>14 clean</span><span class="ac-pill"><i style="background:#C98A1B"></i>11 caution</span><span class="ac-pill"><i style="background:#BE4238"></i>2 flagged</span><span class="ac-total">27 analyzed</span></div>
+        <div class="ac-bars"><div class="ac-row"><span>Processing</span><span class="ac-track"><i style="width:30%;background:#BE4238"></i></span><b style="color:#C0392F">30</b></div><div class="ac-row"><span>Macros</span><span class="ac-track"><i style="width:33%;background:#BE4238"></i></span><b style="color:#C0392F">33</b></div><div class="ac-row"><span>Additives</span><span class="ac-track"><i style="width:40%;background:#BE4238"></i></span><b style="color:#C0392F">40</b></div><div class="ac-calc">How this was calculated<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6" fill="none" stroke="#C9C1B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ================= WHAT PEOPLE SAID ================= -->
-<section class="voices">
+<!-- ================= MISSION ================= -->
+<section class="mission">
   <div class="wrap">
-    <div class="voices-head rise">
-      <h2>50,000+ people at the shelf.</h2>
-      <p>Left on the App Store and Google Play, quoted as written.</p>
+    <p id="mission">Nobody reads an ingredients list in an aisle. The claims live on the front of the pack. The truth lives on the back, in six point type. So we built Underneath to read the back for you.</p>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features" id="how">
+  <div class="wrap">
+    <div class="features-head center rise">
+      <h2 class="h2">What does Underneath do?</h2>
+      <p class="sub">Everything the front of the pack leaves out, read for you in the aisle.</p>
     </div>
 
-  </div>
-
-  <div class="voice-row rise">
-    <div class="marquee">
-      <div class="marquee-group">
-        <article class="voice">
-          <div class="stars" aria-label="Five out of five stars">★★★★★</div>
-          <p>Really good app! The scanner works very well and gives you useful information about what's in your food. The interface is clean and easy to use, and everything feels quick and straightforward. Definitely recommend it!</p>
-          <div class="who">georgem04</div>
-        </article>
-        <article class="voice">
-          <div class="stars" aria-label="Five out of five stars">★★★★★</div>
-          <p>Took it to the supermarket and it works really well. A lot of the products I bought were not as healthy as I thought... thankfully through the app I found better alternatives</p>
-          <div class="who">YanRok17</div>
-        </article>
-        <article class="voice">
-          <div class="stars" aria-label="Five out of five stars">★★★★★</div>
-          <p>This app really works! It made me realize that i was not eating as healthy as I thought. In a couple of weeks I changed my eating habits for the better. try it!</p>
-          <div class="who">Paikos Costis</div>
-        </article>
-        <article class="voice">
-          <div class="stars" aria-label="Five out of five stars">★★★★★</div>
-          <p>Very helpful app. Started using it 2 weeks ago and my diet changed instanlty, now its a habit to always check the products i buy with the underneath foos scanning app.</p>
-          <div class="who">mm sap</div>
-        </article>
+    <div class="feat-grid">
+      <div class="feat-phone" aria-hidden="true">
+        <div class="feat-stack">
+          <img class="on" src="assets/shot-bj.webp" width="586" height="1240" alt="" loading="lazy" />
+          <img src="assets/shot-fage.webp" width="586" height="1240" alt="" loading="lazy" />
+          <img src="assets/shot-dig.webp" width="586" height="1240" alt="" loading="lazy" />
+          <img src="assets/shot-jam.webp" width="586" height="1240" alt="" loading="lazy" />
+        </div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
       </div>
 
-      <!-- The same four again, so the track can loop without a gap. Hidden
-           from assistive tech, which should hear each review once. -->
-      <div class="marquee-group" aria-hidden="true">
-        <article class="voice">
-          <div class="stars">★★★★★</div>
-          <p>Really good app! The scanner works very well and gives you useful information about what's in your food. The interface is clean and easy to use, and everything feels quick and straightforward. Definitely recommend it!</p>
-          <div class="who">georgem04</div>
+      <div class="feat-list">
+        <article class="feat on">
+          <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M11 9v6M14 9v6M17 9v6"/></svg></div>
+          <h3>Scan any barcode</h3></div>
+          <p>Point the camera at a barcode and the number comes back before the thing is in your trolley. No barcode match? Photograph the panel and it gets read, translated and scored anyway.</p>
+          <img class="mob" src="assets/shot-bj.webp" width="586" height="1240" alt="The scanner pointed at a tub of Ben and Jerry's Cookie Dough in a freezer aisle" loading="lazy" />
         </article>
-        <article class="voice">
-          <div class="stars">★★★★★</div>
-          <p>Took it to the supermarket and it works really well. A lot of the products I bought were not as healthy as I thought... thankfully through the app I found better alternatives</p>
-          <div class="who">YanRok17</div>
+        <article class="feat">
+          <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/><path d="M12 4v2M20 12h-2M6 12H4"/></svg></div>
+          <h3>Get one honest number</h3></div>
+          <p>A score out of 100 with a plain verdict: Good, Moderate or Poor. Processing, macros and additives each get their own line, so you can see exactly where the points went.</p>
+          <img class="mob" src="assets/shot-fage.webp" width="586" height="1240" alt="A FAGE Total 2% yogurt result in the app, marked Good" loading="lazy" />
         </article>
-        <article class="voice">
-          <div class="stars">★★★★★</div>
-          <p>This app really works! It made me realize that i was not eating as healthy as I thought. In a couple of weeks I changed my eating habits for the better. try it!</p>
-          <div class="who">Paikos Costis</div>
+        <article class="feat">
+          <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></div>
+          <h3>See every flagged ingredient</h3></div>
+          <p>High fructose corn syrup, natural flavours, undeclared emulsifiers. Every ingredient that cost points is named, with the reason it was flagged.</p>
+          <img class="mob" src="assets/shot-dig.webp" width="586" height="1240" alt="A McVitie's Digestive Dark Chocolate result in the app, marked Poor, with its flagged ingredients listed" loading="lazy" />
         </article>
-        <article class="voice">
-          <div class="stars">★★★★★</div>
-          <p>Very helpful app. Started using it 2 weeks ago and my diet changed instanlty, now its a habit to always check the products i buy with the underneath foos scanning app.</p>
-          <div class="who">mm sap</div>
+        <article class="feat">
+          <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></div>
+          <h3>Find something better</h3></div>
+          <p>A cleaner product from the same shelf, with its own score beside it, so the swap is a decision you can make standing right there.</p>
+          <img class="mob" src="assets/shot-jam.webp" width="586" height="1240" alt="A Bonne Maman Strawberry Jam result in the app" loading="lazy" />
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= THE CLOSE ================= -->
-<section class="close">
+<!-- ================= VERDICTS ================= -->
+<section class="verdicts" id="scores">
   <div class="wrap">
-    <h2 class="rise"><span>Enough guessing.</span><span>Scan it instead.</span></h2>
+    <div class="center rise">
+      <h2 class="h2">One number. Three scores inside it.</h2>
+      <p class="sub">The same maths for every product, measured per 100 g. Here is what it says about three of them today.</p>
+    </div>
 
+    <div class="v-grid">
+      <article class="v rise">
+        <div class="v-band g">
+          <div class="top"><b>94<small>/100</small></b><span class="lab">Good<small>Great choice</small></span></div>
+          <div class="bar"><i style="width:94%"></i></div>
+        </div>
+        <div class="v-name">FAGE Total 2% Yogurt<small>FAGE</small></div>
+        <div class="axes">
+          <div class="axis">Processing<span class="rail"><i class="g" style="width:100%"></i></span><b>100</b></div>
+          <div class="axis">Macros<span class="rail"><i class="g" style="width:85%"></i></span><b>85</b></div>
+          <div class="axis">Additives<span class="rail"><i class="g" style="width:100%"></i></span><b>100</b></div>
+        </div>
+      </article>
+
+      <article class="v rise">
+        <div class="v-band m">
+          <div class="top"><b>60<small>/100</small></b><span class="lab">Moderate<small>Okay in moderation</small></span></div>
+          <div class="bar"><i style="width:60%"></i></div>
+        </div>
+        <div class="v-name">Strawberry Preserve<small>Bonne Maman</small></div>
+        <div class="axes">
+          <div class="axis">Processing<span class="rail"><i class="m" style="width:55%"></i></span><b>55</b></div>
+          <div class="axis">Macros<span class="rail"><i class="p" style="width:33%"></i></span><b>33</b></div>
+          <div class="axis">Additives<span class="rail"><i class="g" style="width:100%"></i></span><b>100</b></div>
+        </div>
+      </article>
+
+      <article class="v rise">
+        <div class="v-band p">
+          <div class="top"><b>10<small>/100</small></b><span class="lab">Poor<small>Better to avoid</small></span></div>
+          <div class="bar"><i style="width:10%"></i></div>
+        </div>
+        <div class="v-name">Digestive Dark Chocolate<small>McVitie's</small></div>
+        <div class="axes">
+          <div class="axis">Processing<span class="rail"><i class="p" style="width:30%"></i></span><b>30</b></div>
+          <div class="axis">Macros<span class="rail"><i class="p" style="width:33%"></i></span><b>33</b></div>
+          <div class="axis">Additives<span class="rail"><i class="p" style="width:40%"></i></span><b>40</b></div>
+        </div>
+      </article>
+    </div>
+    <p class="v-foot rise">Every rule that can move a score is published. <a href="methodology.html">Read the methodology</a></p>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="why">
+  <div class="wrap">
+    <div class="center rise">
+      <h2 class="h2">Why choose Underneath?</h2>
+      <p class="sub">A food scanner that answers to you, not to the brands on the shelf.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card rise">
+        <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Nothing for sale</h3></div>
+        <p>No brand can pay to move a score, and nothing is graded against its own category. A biscuit is never rewarded for being a better biscuit.</p>
+      </article>
+      <article class="why-card rise">
+        <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/></svg></div>
+          <h3>Processing comes first</h3></div>
+        <p>Built on the NOVA framework, which sorts food by how industrially it was made, not just by its calories. That is the part a nutrition label never tells you.</p>
+      </article>
+      <article class="why-card rise">
+        <div class="feat-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div>
+          <h3>Works on any shelf</h3></div>
+        <p>On holiday or in the world foods aisle, photograph a label in another language and it is read, translated and scored the same way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SWAP ================= -->
+<section class="swap">
+  <div class="wrap swap-grid">
+    <div class="swap-copy rise">
+      <h2>Swap it while you are still in the aisle.</h2>
+      <p class="sub">Underneath does not just tell you what to put back. It shows you a cleaner option from the same shelf, scored the same way, so the better choice takes a second.</p>
+    </div>
+    <div class="swap-card rise">
+      <div class="swap-row">
+        <div class="prod">
+          <div class="dial"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="arc" stroke="var(--poor)" style="--v:8"/></svg><b class="num">8</b></div>
+          <div class="nm">Pop-Tarts<small>Frosted Strawberry</small></div>
+          <span class="tag p">Poor</span>
+        </div>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="prod">
+          <div class="dial"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="arc" stroke="var(--good)" style="--v:91"/></svg><b class="num">91</b></div>
+          <div class="nm">Weetabix<small>Original</small></div>
+          <span class="tag g">Good</span>
+        </div>
+      </div>
+      <div class="swap-note"><span>Same breakfast aisle</span><span><b>+83</b> points</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="center rise">
+      <h2 class="h2">100,000+ downloads. Here is why.</h2>
+      <p class="sub">Left on the App Store and Google Play, quoted as written.</p>
+    </div>
+    <div class="r-grid">
+      <article class="r rise">
+        <div class="r-head"><span class="av" style="background:#B7E4C7">G</span><div><b>georgem04</b></div></div>
+        <div class="stars5" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <p>"Really good app! The scanner works very well and gives you useful information about what's in your food. The interface is clean and easy to use, and everything feels quick and straightforward. Definitely recommend it!"</p>
+      </article>
+      <article class="r rise">
+        <div class="r-head"><span class="av" style="background:#FFD6A5">Y</span><div><b>YanRok17</b></div></div>
+        <div class="stars5" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <p>"Took it to the supermarket and it works really well. A lot of the products I bought were not as healthy as I thought... thankfully through the app I found better alternatives"</p>
+      </article>
+      <article class="r rise">
+        <div class="r-head"><span class="av" style="background:#CDB4DB">P</span><div><b>Paikos Costis</b></div></div>
+        <div class="stars5" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <p>"This app really works! It made me realize that i was not eating as healthy as I thought. In a couple of weeks I changed my eating habits for the better. try it!"</p>
+      </article>
+      <article class="r rise">
+        <div class="r-head"><span class="av" style="background:#A2D2FF">M</span><div><b>mm sap</b></div></div>
+        <div class="stars5" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+        <p>"Very helpful app. Started using it 2 weeks ago and my diet changed instanlty, now its a habit to always check the products i buy with the underneath foos scanning app."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="center rise">
+      <h2 class="h2">Frequently asked questions</h2>
+      <p class="sub">The questions we hear most.</p>
+    </div>
+    <div class="faq-list">
+      <details class="rise">
+        <summary>What does the score actually measure?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Three things, each scored on its own from 100: how processed the food is, its macros, and its additives. They combine into one number out of 100, always measured per 100 g or 100 ml, never per serving, so a small pack cannot hide behind a small portion.</div>
+      </details>
+      <details class="rise">
+        <summary>How is the score calculated?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Processing follows the NOVA framework, and every additive on the label is matched against a reference table by E number and by name. Every rule that can change a score is public, so anyone can take a label and arrive at the same figure. <a href="methodology.html">Read the full methodology</a>.</div>
+      </details>
+      <details class="rise">
+        <summary>Can a brand pay for a better score?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">No. The same maths runs on every product and there is nothing a brand can buy to move it. Products are also never scored against a category average.</div>
+      </details>
+      <details class="rise">
+        <summary>What if my product's barcode is not found?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Photograph the ingredients panel instead. Underneath reads it, translates it if it is in another language, and scores it the same way as any barcode.</div>
+      </details>
+      <details class="rise">
+        <summary>How do I cancel my subscription or ask for a refund?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">If you subscribed in the app, Apple or Google handle the billing: cancel in your App Store or Google Play subscriptions, and request any refund from them there. If you subscribed on our website, email <a href="mailto:tryunderneath@gmail.com">tryunderneath@gmail.com</a> and we will sort it out.</div>
+      </details>
+      <details class="rise">
+        <summary>How do I get in touch?<svg class="pm" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <div class="ans">Email <a href="mailto:tryunderneath@gmail.com">tryunderneath@gmail.com</a>. A real person reads every message.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RATING ================= -->
+<section class="rate" id="rating">
+  <div class="wrap">
+    <div class="award rise">
+      <span class="laurel" aria-hidden="true"></span>
+      <div class="award-core">
+        <span class="stars5 lg" role="img" aria-label="Rated 4.9 out of 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+        <p class="award-num">4.9</p>
+        <p class="award-cap">Average rating<br />100,000+ downloads</p>
+      </div>
+      <span class="laurel flip" aria-hidden="true"></span>
+    </div>
+    <h2 class="rate-h rise">Know what you are buying before it is in the trolley.</h2>
     <div class="stores rise">
-      <a class="store-btn" href="https://apps.apple.com/app/id6785015345">
-        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-        <span class="txt"><small>Download on the</small><strong>App Store</strong></span>
+      <a class="badge" href="https://apps.apple.com/app/id6785015345" aria-label="Download on the App Store">
+        <svg><use href="#apple"/></svg><span class="t"><small>Download on the</small><strong>App Store</strong></span>
       </a>
-      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.underneath.v2">
-        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 65.5 65.7 65.5 60.1-34.1c18-14.3 18-46.5-1.2-62.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
-        <span class="txt"><small>Get it on</small><strong>Google Play</strong></span>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.underneath.v2" aria-label="Get it on Google Play">
+        <svg><use href="#play"/></svg><span class="t"><small>GET IT ON</small><strong>Google Play</strong></span>
       </a>
     </div>
-
-    <p class="legal">
-      <a href="privacy.html">Privacy</a><span class="sep">·</span><a href="terms.html">Terms</a><span class="sep">·</span><a href="mailto:tryunderneath@gmail.com">tryunderneath@gmail.com</a><br />
-      &copy; <span id="year">2026</span> Underneath Ltd. Company number 17312263. Registered office 128 City Road, London, EC1V 2NX, United Kingdom.
-    </p>
   </div>
 </section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" width="2310" height="276" alt="Underneath" loading="lazy" />
+        <p>Know what's really in your food.</p>
+        <div class="stores">
+          <a class="badge sm" href="https://apps.apple.com/app/id6785015345" aria-label="Download on the App Store">
+            <svg><use href="#apple"/></svg><span class="t"><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a class="badge sm" href="https://play.google.com/store/apps/details?id=com.underneath.v2" aria-label="Get it on Google Play">
+            <svg><use href="#play"/></svg><span class="t"><small>GET IT ON</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="methodology.html">Methodology</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:tryunderneath@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">&copy; <span id="year">2026</span> Underneath Ltd. Company number 17312263. Registered office 128 City Road, London, EC1V 2NX, United Kingdom.<br />Product photos from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, used under CC BY-SA. Scores as shown in the app on 2 December 2026.</p>
+  </div>
+</footer>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+(function () {
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Sections arrive once, on the way down, and are never taken away again. */
-var items = document.querySelectorAll(".rise");
-if (!("IntersectionObserver" in window)) {
-  items.forEach(function (el) { el.classList.add("in"); });
-} else {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("in");
-      io.unobserve(e.target);
+  /* Nav hairline once the page moves. */
+  var nav = document.getElementById("nav");
+  function onScrollNav() { nav.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScrollNav, { passive: true }); onScrollNav();
+
+  /* The phone button goes straight to the right store. */
+  var ua = navigator.userAgent, cta = document.getElementById("navCta");
+  if (/iPhone|iPad|iPod/i.test(ua)) cta.href = "https://apps.apple.com/app/id6785015345";
+  else if (/Android/i.test(ua)) cta.href = "https://play.google.com/store/apps/details?id=com.underneath.v2";
+
+  /* Ticker: duplicate the row once so the loop is seamless. */
+  var track = document.getElementById("track");
+  var originals = [].slice.call(track.children);
+  originals.forEach(function (el) { var c = el.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mission: wrap every word, light them up as the paragraph crosses the screen. */
+  var m = document.getElementById("mission");
+  m.innerHTML = m.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
+  var words = m.querySelectorAll(".w");
+  function paintMission() {
+    var r = m.getBoundingClientRect(), vh = window.innerHeight;
+    var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+    p = Math.max(0, Math.min(1, p));
+    var n = Math.round(p * words.length);
+    for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", i < n);
+  }
+
+  /* Features: the card nearest the middle of the screen drives the phone. */
+  var feats = document.querySelectorAll(".feat");
+  var shots = document.querySelectorAll(".feat-stack img");
+  var dots = document.querySelectorAll(".dots i");
+  var current = 0;
+  function paintFeatures() {
+    if (window.innerWidth <= 760) return;
+    var line = window.innerHeight * 0.55, best = 0;
+    feats.forEach(function (f, i) { if (f.getBoundingClientRect().top < line) best = i; });
+    if (best === current) return;
+    current = best;
+    feats.forEach(function (f, i) { f.classList.toggle("on", i === best); });
+    shots.forEach(function (s, i) { s.classList.toggle("on", i === best); });
+    dots.forEach(function (d, i) { d.classList.toggle("on", i === best); });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; if (!reduce) paintMission(); paintFeatures(); });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* Sections arrive once, on the way down. */
+  var items = document.querySelectorAll(".rise");
+  if (!("IntersectionObserver" in window) || reduce) {
+    items.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in"); io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    items.forEach(function (el) {
+      var sib = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+      el.style.transitionDelay = (sib % 4) * 70 + "ms";
+      io.observe(el);
     });
-  }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-
-  items.forEach(function (el, i) {
-    el.style.transitionDelay = (i % 4) * 70 + "ms";
-    io.observe(el);
-  });
-}
+  }
+})();
 </script>
-
 </body>
 </html>
