@@ -1,28 +1,76 @@
 {
   "rewrites": [
-    { "source": "/r/:code", "destination": "/r.html" },
-    { "source": "/open", "destination": "/open.html" },
-    { "source": "/open/:lang", "destination": "/open.html" },
-    { "source": "/start", "destination": "/start.html" },
-    { "source": "/quiz", "destination": "/start.html" },
-    { "source": "/get", "destination": "/get.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/methodology", "destination": "/methodology.html" },
-    { "source": "/product", "destination": "/product.html" },
-    { "source": "/proof", "destination": "/proof.html" }
+    {
+      "source": "/r/:code",
+      "destination": "/r.html"
+    },
+    {
+      "source": "/open",
+      "destination": "/open.html"
+    },
+    {
+      "source": "/open/:lang",
+      "destination": "/open.html"
+    },
+    {
+      "source": "/start",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/quiz",
+      "destination": "/start.html"
+    },
+    {
+      "source": "/get",
+      "destination": "/get.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/methodology",
+      "destination": "/methodology.html"
+    },
+    {
+      "source": "/product",
+      "destination": "/product.html"
+    },
+    {
+      "source": "/proof",
+      "destination": "/proof.html"
+    }
   ],
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
       "headers": [
-        { "key": "Content-Type", "value": "application/json" }
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
       ]
     },
     {
       "source": "/.well-known/assetlinks.json",
       "headers": [
-        { "key": "Content-Type", "value": "application/json" }
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "source": "/assets/f/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
